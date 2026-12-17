@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080b" />
+  <title>ПЕКАРНЯ 24/7 — свіжа випічка цілодобово</title>
+  <style>
+    :root {
+      --bg: #08080b;
+      --panel: #111116;
+      --panel-2: #17171f;
+      --text: #f7f4ff;
+      --muted: #aaa5b8;
+      --pink: #ff2bd6;
+      --cyan: #25e8ff;
+      --lime: #c8ff42;
+      --line: rgba(255,255,255,.11);
+      --glow-pink: 0 0 10px rgba(255,43,214,.65), 0 0 30px rgba(255,43,214,.22);
+      --glow-cyan: 0 0 10px rgba(37,232,255,.55), 0 0 28px rgba(37,232,255,.18);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 5%, rgba(255,43,214,.10), transparent 26rem),
+        radial-gradient(circle at 90% 25%, rgba(37,232,255,.08), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topline { height: 4px; background: linear-gradient(90deg, var(--pink), var(--cyan), var(--lime)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,8,11,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand-mini { font-weight: 950; letter-spacing: .09em; font-size: 15px; }
+    .brand-mini span { color: var(--cyan); text-shadow: var(--glow-cyan); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: #d4d0dc; font-size: 13px; }
+    .navlinks a { transition: color .2s; }
+    .navlinks a:hover { color: var(--cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .open-label { color: var(--lime); font-size: 11px; letter-spacing: .14em; font-weight: 800; }
+    .cart-btn, .menu-btn {
+      border: 1px solid rgba(37,232,255,.45); color: var(--cyan); background: rgba(37,232,255,.06);
+      border-radius: 999px; padding: 10px 15px; cursor: pointer; box-shadow: inset 0 0 15px rgba(37,232,255,.05);
+    }
+    .menu-btn { display: none; }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 36px; padding: 72px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--cyan); text-transform: uppercase; letter-spacing: .22em; font-size: 11px; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--cyan); box-shadow: var(--glow-cyan); }
+    h1 { margin: 22px 0 18px; line-height: .88; font-size: clamp(58px, 9.4vw, 118px); letter-spacing: -.075em; font-weight: 1000; }
+    h1 .line1 { display: block; color: #fff; text-shadow: 0 0 18px rgba(255,255,255,.13); }
+    h1 .line2 { display: block; color: var(--pink); text-shadow: var(--glow-pink); }
+    h1 .line3 { display: block; color: var(--cyan); font-size: .58em; letter-spacing: .02em; margin-top: 12px; text-shadow: var(--glow-cyan); }
+    .hero-copy { color: var(--muted); max-width: 490px; line-height: 1.75; font-size: 15px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn-primary, .btn-secondary { border-radius: 7px; padding: 14px 21px; cursor: pointer; font-weight: 850; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: transform .2s, box-shadow .2s; }
+    .btn-primary { border: 0; color: #09090d; background: var(--cyan); box-shadow: var(--glow-cyan); }
+    .btn-secondary { border: 1px solid rgba(255,43,214,.55); color: var(--pink); background: rgba(255,43,214,.06); }
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-3px); }
+    .hero-art { min-height: 420px; position: relative; display: grid; place-items: center; }
+    .ring { position: absolute; width: min(390px, 88vw); aspect-ratio: 1; border: 1px solid rgba(37,232,255,.32); border-radius: 50%; box-shadow: 0 0 50px rgba(37,232,255,.08), inset 0 0 50px rgba(255,43,214,.06); }
+    .ring::before, .ring::after { content: ""; position: absolute; inset: 22px; border: 1px dashed rgba(255,43,214,.35); border-radius: 50%; }
+    .ring::after { inset: 50px; border-style: solid; border-color: rgba(200,255,66,.24); }
+    .bread-card { position: relative; width: min(340px, 82vw); padding: 24px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: linear-gradient(145deg, rgba(30,29,39,.95), rgba(12,12,17,.93)); box-shadow: 0 25px 90px rgba(0,0,0,.55), 0 0 45px rgba(255,43,214,.12); transform: rotate(-5deg); }
+    .bread-emoji { font-size: 132px; text-align: center; line-height: 1.2; filter: drop-shadow(0 15px 12px rgba(0,0,0,.45)); }
+    .bread-card small { color: var(--lime); letter-spacing: .18em; font-size: 10px; font-weight: 900; }
+    .bread-card h3 { font-size: 25px; margin: 8px 0 5px; letter-spacing: -.04em; }
+    .bread-card p { color: var(--muted); font-size: 12px; margin: 0; }
+    .floating-tag { position: absolute; padding: 11px 14px; background: #111118; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; font-size: 11px; font-weight: 850; letter-spacing: .1em; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .tag-one { top: 18%; right: 0; color: var(--lime); transform: rotate(7deg); }
+    .tag-two { bottom: 17%; left: 0; color: var(--pink); transform: rotate(-7deg); }
+    .ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .ticker-track { display: flex; width: max-content; gap: 36px; padding: 17px 0; color: #d4d0dc; text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 850; }
+    .ticker-track span::after { content: "✳"; color: var(--pink); margin-left: 36px; }
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 28px; }
+    .section-kicker { color: var(--pink); text-transform: uppercase; font-size: 10px; letter-spacing: .22em; font-weight: 900; }
+    h2 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -.06em; line-height: 1; margin: 10px 0 0; }
+    .section-desc { max-width: 390px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 22px; }
+    .tab { border: 1px solid var(--line); background: #111116; color: #c6c2cf; padding: 11px 16px; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 850; letter-spacing: .08em; transition: .2s; }
+    .tab.active, .tab:hover { color: #08080b; border-color: var(--cyan); background: var(--cyan); box-shadow: var(--glow-cyan); }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .product { position: relative; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(145deg, #15151c, #0e0e13); border-radius: 12px; padding: 19px; transition: transform .25s, border-color .25s; }
+    .product:hover { transform: translateY(-5px); border-color: rgba(255,43,214,.55); }
+    .product-visual { min-height: 160px; display: grid; place-items: center; margin: -2px -2px 17px; border-radius: 8px; background: radial-gradient(circle, rgba(255,255,255,.08), rgba(255,255,255,.015) 65%); font-size: 82px; }
+    .product-tag { color: var(--lime); font-size: 9px; letter-spacing: .18em; font-weight: 900; text-transform: uppercase; }
+    .product h3 { margin: 7px 0 6px; font-size: 18px; letter-spacing: -.03em; }
+    .product p { color: var(--muted); margin: 0; min-height: 38px; font-size: 11px; line-height: 1.6; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 17px; }
+    .price { font-size: 19px; font-weight: 950; }
+    .add { border: 1px solid rgba(37,232,255,.55); background: rgba(37,232,255,.08); color: var(--cyan); border-radius: 6px; padding: 9px 12px; font-size: 10px; font-weight: 900; cursor: pointer; }
+    .add:hover { background: var(--cyan); color: #08080b; }
+    .empty { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px; border: 1px dashed var(--line); border-radius: 10px; }
+    .promo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; padding: 36px; border: 1px solid rgba(255,43,214,.32); border-radius: 15px; background: radial-gradient(circle at 90% 50%, rgba(255,43,214,.14), transparent 30rem), #111116; }
+    .promo h2 { font-size: clamp(30px, 4vw, 45px); }
+    .promo p { color: var(--muted); line-height: 1.7; font-size: 13px; max-width: 580px; }
+    .promo-mark { font-size: 66px; filter: drop-shadow(0 0 22px rgba(255,43,214,.4)); }
+    .info-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .info-card { padding: 23px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+    .info-icon { font-size: 25px; }
+    .info-card h3 { margin: 13px 0 7px; font-size: 16px; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 11px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-logo { color: var(--text); font-weight: 950; letter-spacing: .1em; }
+    .footer-logo span { color: var(--pink); }
+    .toast { position: fixed; left: 50%; bottom: 25px; transform: translate(-50%, 25px); opacity: 0; pointer-events: none; z-index: 50; padding: 13px 19px; color: #08080b; background: var(--lime); border-radius: 7px; font-size: 12px; font-weight: 900; box-shadow: 0 10px 35px rgba(0,0,0,.4); transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 800px) {
+      .navlinks { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px; flex-direction: column; background: #0d0d12; border-bottom: 1px solid var(--line); }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .open-label { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 0; }
+      .hero-art { min-height: 390px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .hero { min-height: auto; }
+      .hero-art { min-height: 345px; }
+      .products, .info-grid { grid-template-columns: 1fr; }
+      .promo { grid-template-columns: 1fr; padding: 25px; }
+      .promo-mark { display: none; }
+      .footer-inner { flex-direction: column; align-items: start; }
+      .cart-btn { padding: 9px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand-mini" href="#home">NIGHT<span>BAKE</span></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Головна</a>
+        <a href="#assortment">Асортимент</a>
+        <a href="#about">Про нас</a>
+        <a href="#contacts">Контакти</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="open-label">● ВІДКРИТО 24/7</span>
+        <button class="cart-btn" id="cartButton">КОШИК · <span id="cartCount">0</span></button>
+        <button class="menu-btn" id="menuButton" aria-label="Відкрити меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Свіжа випічка без пауз</div>
+        <h1><span class="line1">ПЕКАРНЯ</span><span class="line2">24/7</span><span class="line3">СМАКУЙ У БУДЬ-ЯКИЙ ЧАС</span></h1>
+        <p class="hero-copy">Теплий хліб, ароматні круасани та десерти, які чекають на тебе навіть посеред ночі. Заходь за улюбленим смаком — ми працюємо цілодобово.</p>
+        <div class="hero-buttons">
+          <a class="btn-primary" href="#assortment">ПЕРЕГЛЯНУТИ МЕНЮ ↘</a>
+          <a class="btn-secondary" href="#about">НАША ІСТОРІЯ</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ілюстрація свіжої випічки">
+        <div class="ring"></div>
+        <div class="bread-card">
+          <small>FRESH FROM THE OVEN</small>
+          <div class="bread-emoji">🥐</div>
+          <h3>Твій круасан.</h3>
+          <p>Хрусткий зовні. Ніжний усередині.</p>
+        </div>
+        <div class="floating-tag tag-one">ВИПЕЧЕНО СЬОГОДНІ</div>
+        <div class="floating-tag tag-two">24 ГОДИНИ · 7 ДНІВ</div>
+      </div>
+    </div>
+
+    <div class="ticker"><div class="wrap"><div class="ticker-track"><span>Свіжа випічка</span><span>Кава 24/7</span><span>Десерти ручної роботи</span><span>Твій нічний перекус</span><span>Свіжа випічка</span><span>Кава 24/7</span></div></div></div>
+
+    <section id="assortment">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Вибирай свій смак</div><h2>НАШЕ МЕНЮ<span style="color:var(--pink)">.</span></h2></div>
+          <p class="section-desc">Невеликий демонстраційний асортимент. Натискай на категорії, щоб перемикати меню, або додавай позиції до кошика.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Категорії асортименту">
+          <button class="tab active" data-category="all">УСЕ МЕНЮ</button>
+          <button class="tab" data-category="bread">ХЛІБ</button>
+          <button class="tab" data-category="pastry">ВИПІЧКА</button>
+          <button class="tab" data-category="dessert">ДЕСЕРТИ</button>
+          <button class="tab" data-category="drinks">НАПОЇ</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0" id="about">
+      <div class="wrap">
+        <div class="promo">
+          <div>
+            <div class="section-kicker">Нічого не відкладаємо на завтра</div>
+            <h2>КОЛИ ЗАХОЧЕШ —<br>МИ ВЖЕ ПЕЧЕМО.</h2>
+            <p>Ранкова кава перед навчанням, теплий хліб до вечері чи круасан після пізньої прогулянки — у «Пекарні 24/7» завжди знайдеться щось смачне.</p>
+            <a class="btn-primary" href="#contacts">ЗНАЙТИ НАС</a>
+          </div>
+          <div class="promo-mark">✳</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" style="padding-top:15px">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Завжди поруч</div><h2>МИ НА ЗВ’ЯЗКУ<span style="color:var(--cyan)">.</span></h2></div>
+          <p class="section-desc">У цьому зразку контакти умовні — заміни їх на справжню адресу, телефон та соцмережі своєї пекарні.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><div class="info-icon">⌖</div><h3>Наша адреса</h3><p>м. Львів, вул. Центральна, 24<br>Приклад адреси для макета</p></div>
+          <div class="info-card"><div class="info-icon">◷</div><h3>Графік роботи</h3><p>Понеділок — неділя<br><strong style="color:var(--lime)">ЦІЛОДОБОВО · 24/7</strong></p></div>
+          <div class="info-card"><div class="info-icon">✆</div><h3>Зателефонувати</h3><p>+38 (000) 123 45 67<br>hello@bakery247.ua</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><div class="footer-logo">ПЕКАРНЯ <span>24/7</span></div><div>© 2026 · Демонстраційний макет сайту</div><div>Свіжо. Смачно. Цілодобово.</div></div>
+  </footer>
+  <div class="toast" id="toast">Додано до кошика</div>
+
+  <script>
+    const items = [
+      { name: 'Хліб на заквасці', category: 'bread', tag: 'ХІТ ПРОДАЖІВ', desc: 'Пшеничний хліб із хрусткою скоринкою.', price: 68, emoji: '🍞' },
+      { name: 'Багет французький', category: 'bread', tag: 'ЩОДНЯ СВІЖИЙ', desc: 'Легкий, повітряний, із золотистою скоринкою.', price: 49, emoji: '🥖' },
+      { name: 'Круасан класичний', category: 'pastry', tag: 'FRESH', desc: 'Справжня французька класика з маслом.', price: 59, emoji: '🥐' },
+      { name: 'Равлик із корицею', category: 'pastry', tag: 'УЛЮБЛЕНИЙ', desc: 'М’яке тісто, кориця та солодка глазур.', price: 54, emoji: '🥨' },
+      { name: 'Чізкейк', category: 'dessert', tag: 'НІЖНИЙ СМАК', desc: 'Вершковий десерт на тонкій основі.', price: 95, emoji: '🍰' },
+      { name: 'Шоколадний мафін', category: 'dessert', tag: 'CHОCO', desc: 'Насичений шоколадний смак у кожному шматочку.', price: 48, emoji: '🧁' },
+      { name: 'Капучино', category: 'drinks', tag: 'BARISTA CHOICE', desc: 'Еспресо з ніжною молочною пінкою.', price: 65, emoji: '☕' },
+      { name: 'Какао', category: 'drinks', tag: 'HOT DRINK', desc: 'Гарячий шоколадний напій для затишку.', price: 58, emoji: '🥛' },
+      { name: 'Булочка з маком', category: 'pastry', tag: 'ДО КАВИ', desc: 'Пухка здоба з щедрою маковою начинкою.', price: 42, emoji: '🥯' }
+    ];
+    const products = document.getElementById('products');
+    const tabs = document.querySelectorAll('.tab');
+    const cartCount = document.getElementById('cartCount');
+    const toast = document.getElementById('toast');
+    let cart = 0;
+    let toastTimer;
+
+    function render(category = 'all') {
+      const filtered = category === 'all' ? items : items.filter(item => item.category === category);
+      products.innerHTML = filtered.map((item, index) => `
+        <article class="product">
+          <div class="product-visual">${item.emoji}</div>
+          <div class="product-tag">${item.tag}</div>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="product-bottom"><span class="price">${item.price} ₴</span><button class="add" data-name="${item.name}">+ ДОДАТИ</button></div>
+        </article>
+      `).join('') || '<div class="empty">У цій категорії поки немає товарів.</div>';
+      products.querySelectorAll('.add').forEach(button => {
+        button.addEventListener('click', () => {
+          cart++;
+          cartCount.textContent = cart;
+          toast.textContent = `«${button.dataset.name}» додано до кошика`;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+        });
+      });
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(item => item.classList.remove('active'));
+      tab.classList.add('active');
+      render(tab.dataset.category);
+    }));
+
+    document.getElementById('menuButton').addEventListener('click', () => {
+      document.getElementById('navlinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.navlinks a').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('navlinks').classList.remove('open');
+    }));
+    document.getElementById('cartButton').addEventListener('click', () => {
+      toast.textContent = cart ? `У кошику ${cart} товар(и). Це демо без оформлення замовлення.` : 'Кошик поки порожній — обери щось смачненьке!';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+    render();
+  </script>
+</body>
+</html>
